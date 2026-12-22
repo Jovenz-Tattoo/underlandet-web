@@ -49,6 +49,7 @@
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Storgatan 67A",
+          "postalCode": "852 33",
           "addressLocality": "Sundsvall",
           "addressCountry": "SE"
         },
@@ -71,6 +72,10 @@
          finns, så att den inte blinkar till innan sidan ritas -->
     <script>
       document.documentElement.classList.add('js', 'is-loading')
+      // Safari och alla webbläsare på iPhone (samma motor): loggan i toppen får
+      // en enklare intoning utan filter, annars ritas den som en vit ruta
+      if (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR|Android/.test(navigator.userAgent))
+        document.documentElement.classList.add('is-webkit')
     </script>
     <!-- Språk: skickar besökaren till rätt adress (roten → /en/, eller sparat
          språk) innan något har ritats. Skriptet läggs in av vite.config.ts
