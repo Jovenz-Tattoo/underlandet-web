@@ -2405,6 +2405,51 @@ main:has(.artist__media.is-in) .studio {
   .sp-photo img { height: auto; }
 }
 
+/* Utmärkelser: jämnt rutnät, fyra i bredd (två på surfplatta och telefon) */
+.sp-gallery__text {
+  color: var(--grey);
+  font-size: 15px;
+  max-width: 520px;
+  margin: 18px 0 0;
+}
+
+.sp-gallery__grid--awards {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: none;
+  grid-template-areas: none;
+}
+
+.sp-gallery__grid--awards .sp-photo {
+  aspect-ratio: 4 / 5;
+}
+
+/* Samma som Arbeten: svartvitt, färgen tonar fram när man pekar
+   (förstorad bild i lightboxen visas alltid i färg) */
+.sp-gallery__grid--awards .sp-photo img {
+  filter: grayscale(1) contrast(1.05) brightness(0.85);
+}
+
+@media (hover: hover) {
+  .sp-gallery__grid--awards .sp-photo:hover img,
+  .sp-gallery__grid--awards .sp-photo:focus-visible img {
+    filter: grayscale(0) brightness(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .sp-gallery__grid--awards {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .sp-gallery__grid--awards { gap: 10px; }
+  .sp-gallery__grid--awards .sp-photo { aspect-ratio: 4 / 5; }
+  .sp-gallery__grid--awards .sp-photo img { height: 100%; }
+  .sp-gallery__grid--awards .sp-photo__caption { padding: 40px 12px 12px; letter-spacing: 0.18em; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sp-split__media img { transform: none; transition: none; }
 }

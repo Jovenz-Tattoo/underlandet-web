@@ -39,6 +39,14 @@ for (const f of (await readdir(`${SRC}/studio`)).filter((f) => f.endsWith('.jpg'
   await img(`${SRC}/studio/${f}`, `${OUT}/studio/${name}-md.webp`, 1100, 76)
   await img(`${SRC}/studio/${f}`, `${OUT}/studio/${name}-lg.webp`, 2000, 80)
 }
+
+// Bilder från tatueringsmässan (Utmärkelser på /studion/): samma tre storlekar.
+for (const f of (await readdir(`${SRC}/awards`)).filter((f) => f.endsWith('.jpg'))) {
+  const name = f.replace('.jpg', '')
+  await img(`${SRC}/awards/${f}`, `${OUT}/awards/${name}-sm.webp`, 640, 74)
+  await img(`${SRC}/awards/${f}`, `${OUT}/awards/${name}-md.webp`, 1100, 76)
+  await img(`${SRC}/awards/${f}`, `${OUT}/awards/${name}-lg.webp`, 2000, 80)
+}
 if (process.argv.includes('--images')) process.exit(0)
 
 // Loggan visas som störst ~560 px (hero) – liten version till sidfoten (150 px)

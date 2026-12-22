@@ -7,13 +7,15 @@ import type { Lang } from './i18n'
 
 const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties
 
-/** Studiobilder i tre storlekar (public/media/studio/<namn>-sm|md|lg.webp). */
-const set = (name: string) =>
-  `/media/studio/${name}-sm.webp 640w, /media/studio/${name}-md.webp 1100w, /media/studio/${name}-lg.webp 2000w`
+/** Bilder i tre storlekar (public/media/<mapp>/<namn>-sm|md|lg.webp). */
+const set = (name: string, dir = 'studio') =>
+  `/media/${dir}/${name}-sm.webp 640w, /media/${dir}/${name}-md.webp 1100w, /media/${dir}/${name}-lg.webp 2000w`
 
 // Rutorna i galleriet: arbetsrummet är stort (två kolumner), övriga är stående
 const SIZES_WIDE = '(max-width: 900px) 100vw, 66vw'
 const SIZES_TALL = '(max-width: 520px) 100vw, (max-width: 900px) 50vw, 45vw'
+// Utmärkelserna: fyra i bredd på dator, två på surfplatta och telefon
+const SIZES_AWARD = '(max-width: 900px) 50vw, 25vw'
 
 type Text = Record<Lang, string>
 
@@ -28,6 +30,80 @@ const photo = (name: string, title: Text, alt: Text, w: number, h: number, wide 
   w,
   h,
 })
+
+type Photo = ReturnType<typeof photo>
+
+const award = (name: string, title: Text, alt: Text, w: number, h: number): Photo => ({
+  src: `/media/awards/${name}-md.webp`,
+  srcSet: set(name, 'awards'),
+  sizes: SIZES_AWARD,
+  large: `/media/awards/${name}-lg.webp`,
+  title,
+  alt,
+  w,
+  h,
+})
+
+const FAIR = { sv: 'på Sundsvalls Tatueringsmässa', en: 'at the Sundsvall Tattoo Convention' }
+
+const awards = [
+  award(
+    '01-med-kunden',
+    { sv: 'Med kunden', en: 'With the client' },
+    { sv: `Jovenz och kunden bakom priset 2nd Black n’ Grey ${FAIR.sv}`, en: `Jovenz and the client behind the 2nd Black n’ Grey award ${FAIR.en}` },
+    1638,
+    2048,
+  ),
+  award(
+    '02-best-of-friday',
+    { sv: 'Best of Friday', en: 'Best of Friday' },
+    { sv: `Jovenz med priserna Best of Friday och 2nd Black n’ Grey ${FAIR.sv} 2026`, en: `Jovenz with the Best of Friday and 2nd Black n’ Grey awards ${FAIR.en} 2026` },
+    1536,
+    2048,
+  ),
+  award(
+    '03-best-of-saturday-scen',
+    { sv: 'Best of Saturday', en: 'Best of Saturday' },
+    { sv: `Jovenz tar emot priset Best of Saturday ${FAIR.sv}`, en: `Jovenz receiving the Best of Saturday award ${FAIR.en}` },
+    1270,
+    1929,
+  ),
+  award(
+    '04-tva-priser',
+    { sv: 'Två priser', en: 'Two awards' },
+    { sv: `Jovenz bakom de två prisfaten Best of Saturday och 2nd Black & Grey ${FAIR.sv}`, en: `Jovenz behind the two award plates, Best of Saturday and 2nd Black & Grey, ${FAIR.en}` },
+    1536,
+    2048,
+  ),
+  award(
+    '05-pa-scenen',
+    { sv: 'På scenen', en: 'On stage' },
+    { sv: `Jovenz på scenen med en prisvas ${FAIR.sv}`, en: `Jovenz on stage with an award vase ${FAIR.en}` },
+    810,
+    1080,
+  ),
+  award(
+    '06-prisad-sleeve',
+    { sv: 'Prisad sleeve', en: 'Award-winning sleeve' },
+    { sv: 'Kundens black and grey-sleeve bredvid prisfatet 2nd Black n’ Grey', en: 'The client’s black and grey sleeve next to the 2nd Black n’ Grey award plate' },
+    1536,
+    2048,
+  ),
+  award(
+    '07-best-of-saturday',
+    { sv: 'Best of Saturday', en: 'Best of Saturday' },
+    { sv: `Jovenz och kunden vars tatuering vann Best of Saturday ${FAIR.sv}`, en: `Jovenz and the client whose tattoo won Best of Saturday ${FAIR.en}` },
+    1536,
+    2048,
+  ),
+  award(
+    '08-black-and-grey',
+    { sv: '2:a Black & Grey', en: '2nd Black & Grey' },
+    { sv: `Jovenz och kunden med priset 2:a Best Black & Grey ${FAIR.sv}`, en: `Jovenz and the client with the 2nd Best Black & Grey award ${FAIR.en}` },
+    1132,
+    1867,
+  ),
+]
 
 const photos = [
   photo(
@@ -99,6 +175,11 @@ const T = {
     photos: 'Photos',
     from: 'From the studio',
     more: 'More on Instagram',
+    awardsLabel: 'Awards from the Sundsvall Tattoo Convention',
+    awardsEyebrow: 'Awards',
+    awardsTitle: 'Awarded at the convention',
+    awardsText:
+      'Best of Friday, Best of Saturday and second place in Black & Grey at the Sundsvall Tattoo Convention – earned together with the clients who wore the tattoos.',
     open: (title: string) => `View the photo “${title}” larger`,
     zoom: 'Enlarge +',
     prev: 'Previous',
@@ -132,6 +213,11 @@ const T = {
     photos: 'Bilder',
     from: 'Från studion',
     more: 'Mer på Instagram',
+    awardsLabel: 'Utmärkelser från Sundsvalls Tatueringsmässa',
+    awardsEyebrow: 'Utmärkelser',
+    awardsTitle: 'Prisad på mässan',
+    awardsText:
+      'Best of Friday, Best of Saturday och andra plats i Black & Grey på Sundsvalls Tatueringsmässa – vunna tillsammans med kunderna som bar tatueringarna.',
     open: (title: string) => `Visa bilden ${title} i större format`,
     zoom: 'Förstora +',
     prev: 'Föregående',
@@ -247,12 +333,30 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <Gallery />
+      <Gallery photos={photos} label={t.gallery} eyebrow={t.photos} title={t.from} />
+      <Gallery
+        photos={awards}
+        label={t.awardsLabel}
+        eyebrow={t.awardsEyebrow}
+        title={t.awardsTitle}
+        text={t.awardsText}
+        variant="awards"
+      />
     </main>
   )
 }
 
-function Gallery() {
+type GalleryProps = {
+  photos: Photo[]
+  label: string
+  eyebrow: string
+  title: string
+  text?: string
+  /** "awards": jämnt rutnät (4 / 2 i bredd) i stället för collaget */
+  variant?: 'awards'
+}
+
+function Gallery({ photos, label, eyebrow, title, text, variant }: GalleryProps) {
   const lang = useLang()
   const t = useT(T)
   const [current, setCurrent] = useState<number | null>(null)
@@ -280,25 +384,32 @@ function Gallery() {
   }, [current, close, step])
 
   return (
-    <section className="sp-gallery container" aria-label={t.gallery}>
+    <section className={`sp-gallery container${variant ? ` sp-gallery--${variant}` : ''}`} aria-label={label}>
       <div className="section-head">
         <div>
-          <span className="eyebrow reveal">{t.photos}</span>
+          <span className="eyebrow reveal">{eyebrow}</span>
           <h2 className="h-display section-head__title reveal-line">
-            <span>{t.from}</span>
+            <span>{title}</span>
           </h2>
+          {text && (
+            <p className="sp-gallery__text reveal" style={d(0.1)}>
+              {text}
+            </p>
+          )}
         </div>
-        <a className="text-link reveal" href={contact.instagramHref} target="_blank" rel="noreferrer">
-          {t.more} <span aria-hidden="true">→</span>
-        </a>
+        {!variant && (
+          <a className="text-link reveal" href={contact.instagramHref} target="_blank" rel="noreferrer">
+            {t.more} <span aria-hidden="true">→</span>
+          </a>
+        )}
       </div>
 
-      <div className="sp-gallery__grid">
+      <div className={`sp-gallery__grid${variant ? ` sp-gallery__grid--${variant}` : ''}`}>
         {photos.map((p, i) => (
           <button
             key={p.src}
-            className={`sp-photo sp-photo--${'abcde'[i]} reveal`}
-            style={d((i % 3) * 0.08)}
+            className={`sp-photo${variant ? '' : ` sp-photo--${'abcde'[i]}`} reveal`}
+            style={d((i % (variant ? 4 : 3)) * 0.08)}
             onClick={() => setCurrent(i)}
             aria-label={t.open(p.title[lang])}
           >
