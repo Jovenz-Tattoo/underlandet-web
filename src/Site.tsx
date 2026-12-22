@@ -31,6 +31,25 @@ const NAV_ID: Record<Route, string> = { home: '', studio: 'studion', about: 'om'
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/**
+ * Safari (och alla webbläsare på iPhone, som bygger på samma motor): sidbytes-
+ * animationen hackar där, och videon på startsidan ritas som en ljus ruta under
+ * bytet. Där tonar nya sidan i stället in med en enkel CSS-övergång.
+ */
+const webkit = () => {
+  const ua = navigator.userAgent
+  return /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua)
+}
+
+/** Enkel intoning av nya sidan (klassen tas bort när den är klar) */
+function fadeIn() {
+  const root = document.documentElement
+  root.classList.remove('page-fade')
+  void root.offsetWidth // starta om animationen om man byter snabbt flera gånger
+  root.classList.add('page-fade')
+  window.setTimeout(() => root.classList.remove('page-fade'), 450)
+}
+
 /** Hämtar en bild i förväg, men väntar som längst `ms` millisekunder. */
 function preload(src: string, ms: number) {
   const img = new Image()
@@ -89,7 +108,8 @@ export default function Site({ path }: { path?: string }) {
       if (push) history.pushState(null, '', url.pathname + url.hash)
 
       // Ingen animation i en dold flik (webbläsaren avbryter den ändå)
-      const animate = !!document.startViewTransition && !reduced() && document.visibilityState === 'visible'
+      const animate =
+        !!document.startViewTransition && !webkit() && !reduced() && document.visibilityState === 'visible'
       const max = document.documentElement.scrollHeight - window.innerHeight
       const header = { y: window.scrollY, progress: max > 0 ? Math.min(1, window.scrollY / max) : 0 }
 
@@ -111,6 +131,7 @@ export default function Site({ path }: { path?: string }) {
         setFrozen(null)
       } else {
         swap()
+        if (!reduced()) fadeIn()
       }
       busy = false
       // Hann man trycka bakåt/framåt under bytet: visa sidan som adressen nu pekar på

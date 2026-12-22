@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { contact } from '../data'
 import { useScrollY } from '../hooks'
 import { useLocalize, useT } from '../i18n'
@@ -24,6 +25,18 @@ export default function Hero() {
   const t = useT(T)
   const link = useLocalize()
   const y = useScrollY()
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  // iPhone spelar bara upp automatiskt om videon har attributet "muted" i
+  // HTML:en. React sätter bara egenskapen, så efter ett sidbyte till startsidan
+  // blev videon stående som en tom ruta. Sätt attributet och starta den själv.
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    v.muted = true
+    v.setAttribute('muted', '')
+    if (v.paused) v.play().catch(() => {})
+  }, [])
 
   // Innehållet glider uppåt och tonar ut när man scrollar förbi hero
   const vh = (typeof window !== 'undefined' && window.innerHeight) || 800
@@ -33,6 +46,7 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="hero__media" style={{ transform: `translate3d(0, ${y * 0.35}px, 0)` }}>
         <video
+          ref={videoRef}
           className="hero__video"
           src="/media/hero.mp4"
           poster="/media/hero-poster.webp"

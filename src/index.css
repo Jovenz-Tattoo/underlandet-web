@@ -628,6 +628,8 @@ textarea {
   position: absolute;
   inset: 0;
   will-change: transform;
+  /* Mörkt bakom videon: hinner den inte rita (t.ex. i Safari) syns aldrig en ljus ruta */
+  background: var(--black);
 }
 
 .hero__video {
@@ -3052,6 +3054,16 @@ main:has(.artist__media.is-in) .studio {
 
 ::view-transition-new(root) {
   animation: page-wipe 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Sidbyte i Safari/iPhone (se Site.tsx): nya sidan tonar in, menyn står still */
+.page-fade main,
+.page-fade .footer {
+  animation: page-fade-in 0.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
 }
 
 @keyframes page-back {
