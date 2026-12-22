@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tattoo Studio in Sundsvall – Underlandet Tattoo | Jovenz Mayor</title>
+    <meta
+      name="description"
+      content="Tattoos in Sundsvall by Jovenz Mayor. Custom designs from scratch in my private studio on Storgatan 67A – realism, black & grey, fine line and colour."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <!-- Sajtens adress (från Instagram-profilen). Byt här om domänen ändras. -->
+    <link rel="canonical" href="https://www.underlandettattoo.se/" />
+
+    <!-- Samma favicon som nuvarande sajt -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Förhandsvisning när länken delas (Facebook, sms, Messenger, LinkedIn …) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="sv_SE" />
+    <meta property="og:site_name" content="Underlandet Tattoo" />
+    <meta property="og:url" content="https://www.underlandettattoo.se/" />
+    <meta property="og:title" content="Underlandet Tattoo – Tattoo Studio in Sundsvall" />
+    <meta
+      property="og:description"
+      content="Custom tattoos by Jovenz Mayor in a private studio on Storgatan 67A. Every tattoo starts with a sketch."
+    />
+    <meta property="og:image" content="https://www.underlandettattoo.se/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Underlandet and Mayor Tattoo Artist – logos" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Hjälper Google att visa studion som ett lokalt företag (adress, telefon, Instagram) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TattooParlor",
+        "name": "Underlandet Tattoo",
+        "url": "https://www.underlandettattoo.se/",
+        "image": "https://www.underlandettattoo.se/og-image.jpg",
+        "logo": "https://www.underlandettattoo.se/media/logo.webp",
+        "description": "Private tattoo studio in central Sundsvall. Custom tattoos – realism, black & grey, fine line and colour.",
+        "telephone": "+46736312750",
+        "email": "underlandet.tattoo@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Storgatan 67A",
+          "addressLocality": "Sundsvall",
+          "addressCountry": "SE"
+        },
+        "areaServed": "Sundsvall",
+        "sameAs": ["https://www.instagram.com/underlandettattoo/"],
+        "employee": {
+          "@type": "Person",
+          "name": "Jovenz Mayor",
+          "jobTitle": "Tattoo artist"
+        }
+      }
+    </script>
+
+    <link rel="preload" as="image" href="/media/hero-poster.webp" fetchpriority="high" />
+    <!-- Loggan tonar in direkt – hämta den tidigt så att den inte poppar in mitt i -->
+    <link rel="preload" as="image" href="/media/logo.webp" fetchpriority="high" />
+
+    <!-- Mjuk start: svart bakgrund direkt (ingen vit blink), plats för scrollbaren
+         (inget sidledshopp) och reservtexten för sökmotorer döljs när JavaScript
+         finns, så att den inte blinkar till innan sidan ritas -->
+    <script>
+      document.documentElement.classList.add('js', 'is-loading')
+    </script>
+    <!-- Språk: skickar besökaren till rätt adress (roten → /en/, eller sparat
+         språk) innan något har ritats. Skriptet läggs in av vite.config.ts
+         från src/routes.ts. -->
+    <script data-lang-redirect></script>
+    <style>
+      html { background: #0a0a0a; scrollbar-gutter: stable; }
+      .js #root > [data-fallback] { display: none; }
+    </style>
+
+    <!-- Typsnitten som syns direkt hämtas tidigt (se @font-face i index.css) -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-500-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/oswald-latin-500-normal.woff2" crossorigin />
+  </head>
+  <body>
+    <!-- Grundinnehåll för sökmotorer och om JavaScript inte laddar. React ersätter det. -->
+    <div id="root"><!--app-->
+      <main data-fallback style="max-width: 640px; margin: 15vh auto; padding: 0 24px; color: #f2eee8; font-family: system-ui, sans-serif">
+        <h1>Underlandet Tattoo – tattoo studio in Sundsvall</h1>
+        <p>
+          Private tattoo studio on Storgatan 67A in Sundsvall. Tattoo artist Jovenz Mayor draws
+          custom tattoos from scratch – realism, black &amp; grey, fine line and colour.
+        </p>
+        <p>
+          Book: text <a href="sms:+46736312750" style="color: inherit">+46 73 631 27 50</a> ·
+          <a href="mailto:underlandet.tattoo@gmail.com" style="color: inherit">underlandet.tattoo@gmail.com</a> ·
+          <a href="https://www.instagram.com/underlandettattoo/" style="color: inherit">Instagram</a>
+        </p>
+      </main>
+    <!--/app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+# Läses av Cloudflare Pages och Netlify. Adresserna står i src/routes.ts.
+
+# Roten: engelska är standard. 302 (tillfällig), så att webbläsare inte
+# sparar den – den som valt svenska skickas vidare till /sv/ av sidan själv.
+/                 /en/          302
+
+# Adresser från den gamla WordPress-sajten som Google och andra sajter kan
+# länka till (301 = flyttad för gott). Resten av den gamla sajten (temats
+# demoprodukter, bloggposter, wp-admin) finns inte längre och ger 404, så att
+# Google tar bort dem.
+/Book             /en/contact/  301
+/Book/            /en/contact/  301
+/book             /en/contact/  301
+/book/            /en/contact/  301
+/appointments     /en/contact/  301
+/appointments/    /en/contact/  301
+/about            /en/about/    301
+/about/           /en/about/    301
+/faq              /en/#fragor   301
+/faq/             /en/#fragor   301
+/home             /en/          301
+/home/            /en/          301
+/tattoo-2         /en/about/    301
+/tattoo-2/        /en/about/    301
+/portfolio-grid   /en/gallery/  301
+/portfolio-grid/  /en/gallery/  301
+/portfolio-featured-template   /en/gallery/  301
+/portfolio-featured-template/  /en/gallery/  301
+/contacts-dark    /en/contact/  301
+/contacts-dark/   /en/contact/  301
+/standard-jetpack-gallery   /en/gallery/  301
+/standard-jetpack-gallery/  /en/gallery/  301
+
+# Tidigare adresser i den här sajten (förhandsversionen), utan språk
+/om/              /en/about/    301
+/galleri/         /en/gallery/  301
+/studion/         /en/studio/   301
+/kontakt/         /en/contact/  301

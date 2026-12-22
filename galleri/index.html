@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery – Tattoos by Jovenz Mayor | Underlandet Tattoo, Sundsvall</title>
+    <meta
+      name="description"
+      content="Tattoos by Jovenz Mayor at Underlandet in Sundsvall – realism, black &amp; grey, fine line, blackwork, Japanese and colour. Every design drawn from scratch."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="canonical" href="https://www.underlandettattoo.se/galleri/" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="sv_SE" />
+    <meta property="og:site_name" content="Underlandet Tattoo" />
+    <meta property="og:url" content="https://www.underlandettattoo.se/galleri/" />
+    <meta property="og:title" content="Gallery – Underlandet Tattoo" />
+    <meta
+      property="og:description"
+      content="Tattoos by Jovenz Mayor – from fine line to full back pieces."
+    />
+    <meta property="og:image" content="https://www.underlandettattoo.se/media/works/wa-a000-lg.webp" />
+    <meta property="og:image:alt" content="A dragon across the whole back – four sessions, 15 hours" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+
+    <!-- Mjuk start: svart bakgrund direkt (ingen vit blink), plats för scrollbaren
+         (inget sidledshopp) och reservtexten för sökmotorer döljs när JavaScript
+         finns, så att den inte blinkar till innan sidan ritas -->
+    <script>
+      document.documentElement.classList.add('js', 'is-loading')
+    </script>
+    <!-- Språk: skickar besökaren till rätt adress (roten → /en/, eller sparat
+         språk) innan något har ritats. Skriptet läggs in av vite.config.ts
+         från src/routes.ts. -->
+    <script data-lang-redirect></script>
+    <style>
+      html { background: #0a0a0a; scrollbar-gutter: stable; }
+      .js #root > [data-fallback] { display: none; }
+    </style>
+
+    <!-- Typsnitten som syns direkt hämtas tidigt (se @font-face i index.css) -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-500-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/oswald-latin-500-normal.woff2" crossorigin />
+  </head>
+  <body>
+    <!-- Grundinnehåll för sökmotorer och om JavaScript inte laddar. React ersätter det. -->
+    <div id="root"><!--app-->
+      <main data-fallback style="max-width: 640px; margin: 15vh auto; padding: 0 24px; color: #f2eee8; font-family: system-ui, sans-serif">
+        <h1>Gallery – Underlandet Tattoo</h1>
+        <p>
+          Tattoos by Jovenz Mayor: realism, black and grey, fine line, blackwork,
+          Japanese style and colour.
+        </p>
+        <p><a href="/" style="color: inherit">Back to the home page</a></p>
+      </main>
+    <!--/app--></div>
+    <script type="module" src="/src/studio-main.tsx"></script>
+  </body>
+</html>

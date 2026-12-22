@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Jovenz Mayor – Underlandet Tattoo, Sundsvall</title>
+    <meta
+      name="description"
+      content="Jovenz Mayor – trained artist from the Philippines, tattooing since 2012 and at Underlandet in Sundsvall since 2014. What goes into the price, and how deposits work."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="canonical" href="https://www.underlandettattoo.se/om/" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="sv_SE" />
+    <meta property="og:site_name" content="Underlandet Tattoo" />
+    <meta property="og:url" content="https://www.underlandettattoo.se/om/" />
+    <meta property="og:title" content="About Jovenz Mayor – Underlandet Tattoo" />
+    <meta
+      property="og:description"
+      content="From painting in Manila to tattooing in Sundsvall. My story, my prices and how booking works."
+    />
+    <meta property="og:image" content="https://www.underlandettattoo.se/media/studio/07-sittning-fanan-lg.webp" />
+    <meta property="og:image:alt" content="Jovenz tattooing a client under the Mayor flag" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="/media/studio/07-sittning-fanan-sm.webp 640w, /media/studio/07-sittning-fanan-md.webp 1100w, /media/studio/07-sittning-fanan-lg.webp 2000w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
+    <!-- Mjuk start: svart bakgrund direkt (ingen vit blink), plats för scrollbaren
+         (inget sidledshopp) och reservtexten för sökmotorer döljs när JavaScript
+         finns, så att den inte blinkar till innan sidan ritas -->
+    <script>
+      document.documentElement.classList.add('js', 'is-loading')
+    </script>
+    <!-- Språk: skickar besökaren till rätt adress (roten → /en/, eller sparat
+         språk) innan något har ritats. Skriptet läggs in av vite.config.ts
+         från src/routes.ts. -->
+    <script data-lang-redirect></script>
+    <style>
+      html { background: #0a0a0a; scrollbar-gutter: stable; }
+      .js #root > [data-fallback] { display: none; }
+    </style>
+
+    <!-- Typsnitten som syns direkt hämtas tidigt (se @font-face i index.css) -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-500-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/oswald-latin-500-normal.woff2" crossorigin />
+  </head>
+  <body>
+    <!-- Grundinnehåll för sökmotorer och om JavaScript inte laddar. React ersätter det. -->
+    <div id="root"><!--app-->
+      <main data-fallback style="max-width: 640px; margin: 15vh auto; padding: 0 24px; color: #f2eee8; font-family: system-ui, sans-serif">
+        <h1>About Jovenz Mayor – Underlandet Tattoo</h1>
+        <p>
+          Jovenz Mayor is a trained artist from the Philippines. He has been tattooing since 2012
+          and at Underlandet on Storgatan 67A in Sundsvall since 2014.
+        </p>
+        <p><a href="/" style="color: inherit">Back to the home page</a></p>
+      </main>
+    <!--/app--></div>
+    <script type="module" src="/src/studio-main.tsx"></script>
+  </body>
+</html>

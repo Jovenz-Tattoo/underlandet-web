@@ -1,0 +1,57 @@
+# Förhandsversion på GitHub Pages: https://<konto>.github.io/underlandet-web/
+# (inte den riktiga sajten – den ligger på Cloudflare Pages, se README.md)
+#
+# Byggs om varje gång main ändras (och efter nattens Instagram-hämtning).
+# Sajten ligger i en undermapp, därför BASE_PATH (se vite.config.ts), och
+# sidorna är märkta så att Google inte indexerar dem.
+#
+# Körs bara om repot är publikt OCH GitHub Pages är påslaget
+# (Settings → Pages → Source: "GitHub Actions"). Annars hoppar jobbet över
+# sig självt, så det blir inga fel efter flytten till ett nytt konto.
+name: Förhandsversion (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Instagram-flöde']
+    types: [completed]
+  workflow_dispatch: # kör för hand under Actions-fliken
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.private && github.event.repository.has_pages }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Bygg sajten i undermappen
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

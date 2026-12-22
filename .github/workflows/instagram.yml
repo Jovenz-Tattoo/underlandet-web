@@ -1,0 +1,102 @@
+# Hämtar nya Instagram-inlägg varje natt kl. 00:00 svensk tid och pushar dem om
+# det finns några. Sidan byggs om av hostingen när main ändras.
+#
+# Kräver EN hemlighet i GitHub (Settings → Secrets and variables → Actions):
+#   INSTAGRAM_TOKEN  token från Instagrams API. Hur man skaffar den: INSTAGRAM.md
+# Tokenen förnyas automatiskt (scripts/instagram-token.mjs) och behöver inte
+# bytas. Saknas hemligheten hoppar jobbet över utan att larma.
+name: Instagram-flöde
+
+on:
+  # GitHub räknar i UTC och känner inte till sommartid. Därför två tider:
+  #   22:00 UTC = 00:00 svensk sommartid
+  #   23:00 UTC = 00:00 svensk vintertid
+  # Jobbet "check" släpper bara igenom den som är midnatt i Sverige just nu.
+  # (GitHub kan starta schemalagda jobb upp till en halvtimme sent.)
+  schedule:
+    - cron: '0 22 * * *'
+    - cron: '0 23 * * *'
+  workflow_dispatch: # kör för hand under Actions-fliken (körs alltid)
+
+# Inga rättigheter som standard. Bara jobbet som pushar nya inlägg får skriva.
+permissions: {}
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.time.outputs.run }}
+    steps:
+      - name: Är Instagram kopplat och är det midnatt i Sverige?
+        id: time
+        env:
+          HAS_TOKEN: ${{ secrets.INSTAGRAM_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::notice::Instagram är inte kopplat än (hemligheten INSTAGRAM_TOKEN saknas). Se INSTAGRAM.md."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Svensk tid nu: $(TZ=Europe/Stockholm date '+%Y-%m-%d %H:%M')"
+          # Jämför schemat som startade jobbet (inte klockan – GitHub kan starta sent)
+          if [ "$(TZ=Europe/Stockholm date +%z)" = "+0200" ]; then WANT='0 22 * * *'; else WANT='0 23 * * *'; fi
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ github.event.schedule }}" = "$WANT" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Inte midnatt svensk tid för den här schematiden – hoppar över."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  sync:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Kollar att tokenen fungerar och förnyar den en gång i veckan.
+      # Fungerar den inte misslyckas jobbet, och GitHub mejlar repo-ägaren.
+      - name: Instagram-token
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: node scripts/instagram-token.mjs
+
+      # INSTAGRAM_TOKEN (ev. förnyad) kommer från steget ovan
+      - name: Hämta inlägg och bygg flödet
+        run: npm run instagram
+
+      - name: Kontrollera att sidan bygger
+        run: npm run build
+        env:
+          INSTAGRAM_TOKEN: '' # bygget behöver inte tokenen
+
+      - name: Pusha om något är nytt
+        run: |
+          git add media-src/instagram public/media/instagram src/instagram.json src/dropin.json
+          [ -f .github/instagram-token.json ] && git add .github/instagram-token.json
+          if git diff --cached --quiet; then
+            echo "Inga nya inlägg."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: nya Instagram-inlägg $(TZ=Europe/Stockholm date +%F)"
+          # Har någon pushat under tiden: lägg våra ändringar ovanpå och försök igen
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
